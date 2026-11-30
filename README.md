@@ -3,6 +3,7 @@
 Everyone says that tech jobs are the jobs of the future. But in the last few years I have also read a lot about layoffs and fewer job ads for developers. In this project I use open data to check what really happened with the tech job market in Europe since 2020: which roles are growing, which are not, and what they pay. At the end I compare what I found with a published forecast for the next years.
 
 ## Motivation
+I worked as a database support engineer and moved into development not so long ago. Today I work as a Junior Data Aggregation Developer. I often read different opinions about the future of IT, AI and which jobs and skills will be in demand. I wanted to look at real data instead of just reading other people's opinions. I also wanted to understand which direction the market is going and what skills I should focus on in the future.
 
 ## Data sources
 | Source | What I use it for | License |
@@ -15,6 +16,10 @@ Everyone says that tech jobs are the jobs of the future. But in the last few yea
 Versions, filters and license details for every file are in [data/SOURCES.md](data/SOURCES.md).
 
 ## Methods
+1. **Validation and cleaning** (notebook section 3): every source is checked with `assert` statements, for example no missing days, shares between 0 and 100, and unique IDs. No value is changed; rows are only removed or renamed, and every removal is counted.
+2. **Consolidation** (section 4): all sources get the same keys, a two-letter country code and a year. Survey roles are grouped into six role groups, and pay is made comparable between countries with Eurostat price levels.
+3. **Statistics** (section 5): index numbers, the chi-square test with Cramér's V, the Kruskal–Wallis test with ε², Spearman's correlation with a permutation test, bootstrap intervals and the Holm correction. Each method has a formula, a small example checked by hand and my own Python function, compared with SciPy.
+4. **Pre-registration:** the four tests (H3–H6) and all pay rules were committed to Git before any analysis ([commit 1384fca](https://github.com/N1ko-Gr/eu-tech-job-market/commit/1384fca)). Extra checks added later are reported separately.
 
 ## Project structure
 ```
@@ -51,7 +56,31 @@ dvc repro
 This downloads the raw files, builds the snapshot and writes the MD5 hash of every file to `dvc.lock`. After that, `dvc status` tells you if something differs from the saved version. The GitHub sources are pinned to fixed commits, but Eurostat sometimes revises its numbers, so its files can change.
 
 ## Results
+| Question | Answer |
+|---|---|
+| Q1: How did tech job ads change? | In Germany, France and the United Kingdom, every tech sector on Indeed fell more from its highest month (in 2022 or early 2023) than all job ads. *Software Development* in Germany is 71.3% below its peak, all ads 39.2% |
+| Q2: Do ICT jobs and job ads move together? | No. From 2022 to 2025, ICT employment grew by 11.9% (Germany) and 17.5% (France), while *Software Development* ads fell by 61.0% and 52.9% |
+| Q3: Did the mix of roles change? (H3) | Yes (p < 0.001, V = 0.152), but mostly because the survey added new answers in 2025. Without the new *Architect* answer, V = 0.054 |
+| Q4: Do some role groups earn more? (H4) | Yes (p < 0.001), but the effect is small (ε² = 0.058). *Architecture & management* has the highest median real pay, 78 888 EUR in 2025 |
+| Q5: Did remote work become less common? (H5) | Yes, a little. *In-person* grew from 11.9% to 16.8% between 2022 and 2024 (V = 0.071) |
+| Q6: Do countries with a stronger ICT shortage pay more? (H6) | No relationship was found in 24 countries (ρ = −0.182, p = 0.395) |
+| Q7: Do GitHub and the survey agree on languages? | Yes, very well (ρ = 0.923 for 36 languages). The top five are the same, in the same order |
+| Q8: Do the results agree with the WEF forecast? | Partly. ICT employment and the shortage fit the forecast; job ads and survey roles do not show its fast growth, at least until November 2026 |
+
+H3, H4 and H5 stay significant after the Holm correction. All significant effects are small. The limitations are listed in section 10 of the notebook.
 
 ## References
+The full list (22 sources) is at the end of the notebook. The main ones:
+
+1. Indeed Hiring Lab. *Indeed Job Postings Index*. https://github.com/hiring-lab/job_postings_tracker
+2. Stack Overflow. *Annual Developer Survey*, 2022–2026. https://survey.stackoverflow.co/
+3. Eurostat. Datasets `isoc_sks_itspt`, `isoc_ske_itrcrn2`, `prc_ppp_ind_1` and `ert_bil_eur_a`. https://ec.europa.eu/eurostat
+4. GitHub. *Innovation Graph*. https://github.com/github/innovationgraph
+5. World Economic Forum (2025). *The Future of Jobs Report 2025*. https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf
+6. Virtanen, P. et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.
 
 ## Tools used
+- Python 3.12 with pandas, NumPy, SciPy, Matplotlib, requests and Jupyter (versions in `requirements.txt`)
+- [DVC](https://dvc.org/) 3.67.1 for the optional data pipeline
+- PyCharm and Git
+- AI tools were used throughout the project. Claude (Anthropic) wrote most of the code and the first drafts of the text, following my plan and decisions. ChatGPT (OpenAI) was used for extra reviews of the methodology, the statistics and the exam criteria. Both tools also helped me draft and edit the Abstract, Motivation and Conclusion. I chose the topic and the questions, reviewed every section, ran all checks and made all commits. Every number in the text comes from a printed output of the notebook.
