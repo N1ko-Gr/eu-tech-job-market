@@ -69,8 +69,19 @@ This downloads the raw files, builds the snapshot and writes the MD5 hash of eve
 
 H3, H4 and H5 stay significant after the Holm correction. All significant effects are small. The limitations are listed in section 10 of the notebook.
 
+## Self-assessment
+| Criterion | Points | Max | Why |
+|---|---|---|---|
+| Problem understanding, formulation and significance | 14 | 15 | A clear main question, eight research questions, four hypotheses fixed before the analysis, scope, assumptions and a short review of what others found (section 1). |
+| Writing layout | 18 | 20 | Numbered sections with a table of contents, a summary at the end of each part, and every number taken from a printed output. The notebook is long (about 12 000 words). |
+| Mathematical understanding and research | 14 | 15 | 18 numbered formulas with every symbol explained, assumptions, small examples checked by hand, my own functions compared with SciPy, effect sizes and the Holm correction (section 5). |
+| Code quality | 14 | 15 | Documented functions, `assert` checks, a fixed random seed, pinned versions, a DVC pipeline and a notebook that runs offline in about 11 seconds. Most code lives in the notebook, not in a package. |
+| Methods; data handling / analysis / processing | 19 | 20 | Four independent sources, validation and cleaning before joining, pre-registered tests, extra checks, honest limitations (sections 3, 4, 8 and 10). |
+| Communication | 14 | 15 | A clear conclusion with next steps, a README with the main results, colour-blind friendly charts and a transparent note on the use of AI tools. |
+| **Total** | **93** | **100** | |
+
 ## References
-The full list (22 sources) is at the end of the notebook. The main ones:
+The full list (25 sources) is at the end of the notebook. The main ones:
 
 1. Indeed Hiring Lab. *Indeed Job Postings Index*. https://github.com/hiring-lab/job_postings_tracker
 2. Stack Overflow. *Annual Developer Survey*, 2022–2026. https://survey.stackoverflow.co/

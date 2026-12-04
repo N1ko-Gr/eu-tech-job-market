@@ -95,6 +95,7 @@ def download(url, path, attempts=3):
 
 
 def main():
+    """Download every raw file into data/raw/."""
     for url, path in build_file_list():
         print(f"Downloading {path} ...")
         download(url, path)

@@ -5,8 +5,8 @@ stages:
     deps:
     - path: download_data.py
       hash: md5
-      md5: 725203c5eae6fefca0cd9f4bffcb5e49
-      size: 4573
+      md5: df6457e6e7814c60d1ed25f35ceea235
+      size: 4623
     outs:
     - path: data/raw
       hash: md5
@@ -18,8 +18,8 @@ stages:
     deps:
     - path: build_snapshot.py
       hash: md5
-      md5: cd6f0d849cf53c6b6e453a380cfc10d8
-      size: 5695
+      md5: 97cd1e2728c3f19c2cac3a308975f606
+      size: 5839
     - path: data/raw
       hash: md5
       md5: de212a60dab3486fdb18fc325966fd18.dir
@@ -27,8 +27,8 @@ stages:
       nfiles: 21
     - path: download_data.py
       hash: md5
-      md5: 725203c5eae6fefca0cd9f4bffcb5e49
-      size: 4573
+      md5: df6457e6e7814c60d1ed25f35ceea235
+      size: 4623
     outs:
     - path: data/eurostat_ict_specialists.csv
       hash: md5

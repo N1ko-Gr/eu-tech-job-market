@@ -86,9 +86,12 @@ def check_eurostat(table, code_columns):
     removed = [column for column in table.columns
                if column not in key + ["DATAFLOW", "LAST UPDATE", "OBS_VALUE", "OBS_FLAG", "CONF_STATUS"]]
     for column in removed:
-        assert table[column].nunique() == 1, f"{column} has more than one value"
-    assert not table.duplicated(key).any(), f"rows are not unique on {key}"
-    assert table["CONF_STATUS"].isna().all(), "confidential values in the selected countries"
+        if table[column].nunique() != 1:
+            raise ValueError(f"{column} has more than one value")
+    if table.duplicated(key).any():
+        raise ValueError(f"rows are not unique on {key}")
+    if table["CONF_STATUS"].notna().any():
+        raise ValueError("confidential values in the selected countries")
 
 
 def build_eurostat():
@@ -116,6 +119,7 @@ def build_github():
 
 
 def main():
+    """Build all snapshot files in data/ from the raw files in data/raw/."""
     build_indeed()
     build_survey()
     build_eurostat()
